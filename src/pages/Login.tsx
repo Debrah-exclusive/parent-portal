@@ -37,10 +37,11 @@ const Login = () => {
         {/* Logo */}
         <div className="text-center space-y-2">
           <Link to="/" className="inline-flex items-center space-x-2 group">
-            <div className="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center text-white font-bold group-hover:scale-105 transition-transform">
-              X
-            </div>
-            <span className="text-2xl font-bold text-foreground">xLabs</span>
+            <img 
+              src="/lovable-uploads/92374a6a-a81e-4843-b395-9c4d33ec6e24.png" 
+              alt="xLabs" 
+              className="h-10 w-auto group-hover:scale-105 transition-transform"
+            />
           </Link>
           <p className="text-muted-foreground">Parent Portal</p>
         </div>

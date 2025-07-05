@@ -42,10 +42,11 @@ const Dashboard = () => {
       <header className="border-b bg-card/50 backdrop-blur-sm sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link to="/" className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-gradient-primary rounded-lg flex items-center justify-center text-white font-bold">
-              X
-            </div>
-            <span className="text-xl font-bold text-foreground">xLabs</span>
+            <img 
+              src="/lovable-uploads/92374a6a-a81e-4843-b395-9c4d33ec6e24.png" 
+              alt="xLabs" 
+              className="h-8 w-auto"
+            />
           </Link>
           <div className="flex items-center space-x-4">
             <span className="text-sm text-muted-foreground">Welcome, {parentName}</span>
