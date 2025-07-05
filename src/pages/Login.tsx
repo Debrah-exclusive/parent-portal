@@ -40,7 +40,7 @@ const Login = () => {
             <img 
               src="/lovable-uploads/92374a6a-a81e-4843-b395-9c4d33ec6e24.png" 
               alt="xLabs" 
-              className="h-10 w-auto group-hover:scale-105 transition-transform"
+              className="h-16 w-auto group-hover:scale-105 transition-transform"
             />
           </Link>
           <p className="text-muted-foreground">Parent Portal</p>

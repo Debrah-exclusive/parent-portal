@@ -15,7 +15,7 @@ const Index = () => {
             <img 
               src="/lovable-uploads/92374a6a-a81e-4843-b395-9c4d33ec6e24.png" 
               alt="xLabs" 
-              className="h-8 w-auto"
+              className="h-12 w-auto"
             />
           </div>
           <Link to="/login">
@@ -134,7 +134,7 @@ const Index = () => {
             <img 
               src="/lovable-uploads/92374a6a-a81e-4843-b395-9c4d33ec6e24.png" 
               alt="xLabs" 
-              className="h-6 w-auto"
+              className="h-10 w-auto"
             />
           </div>
           <p className="text-sm text-muted-foreground">

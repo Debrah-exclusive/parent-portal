@@ -45,7 +45,7 @@ const Dashboard = () => {
             <img 
               src="/lovable-uploads/92374a6a-a81e-4843-b395-9c4d33ec6e24.png" 
               alt="xLabs" 
-              className="h-8 w-auto"
+              className="h-12 w-auto"
             />
           </Link>
           <div className="flex items-center space-x-4">

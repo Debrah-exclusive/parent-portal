@@ -103,7 +103,7 @@ const Admin = () => {
               <img 
                 src="/lovable-uploads/92374a6a-a81e-4843-b395-9c4d33ec6e24.png" 
                 alt="xLabs" 
-                className="h-8 w-auto"
+                className="h-12 w-auto"
               />
               <span className="text-xl font-bold text-foreground">Admin</span>
             </div>
