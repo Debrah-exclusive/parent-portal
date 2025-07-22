@@ -62,7 +62,21 @@ This project is built with:
 
 ## How can I deploy this project?
 
+### Option 1: Deploy with XLabsGH
+
 Simply open [XLabsGH](https://xlabsgh.com/projects/62e0dcf2-918f-446b-b2f0-1703d571f061) and click on Share -> Publish.
+
+### Option 2: Deploy with Vercel
+
+This project is configured for seamless deployment with Vercel:
+
+1. Fork or clone this repository to your GitHub account
+2. Sign up or log in to [Vercel](https://vercel.com)
+3. Click "New Project" and import your repository
+4. Keep the default settings (the project includes a `vercel.json` configuration file)
+5. Click "Deploy"
+
+Vercel will automatically detect the Vite configuration and deploy your application. Each new commit to the main branch will trigger a new deployment.
 
 ## Can I connect a custom domain to my XLabsGH project?
 
