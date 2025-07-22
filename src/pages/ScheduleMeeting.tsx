@@ -144,8 +144,8 @@ const ScheduleMeeting = () => {
           </div>
           <Link to="/" className="flex items-center space-x-2">
             <img 
-              src="/lovable-uploads/92374a6a-a81e-4843-b395-9c4d33ec6e24.png" 
-              alt="xLabs" 
+              src="/xlabs-uploads/xlabs-logo.png" 
+              alt="XLabsGH" 
               className="h-12 w-auto"
             />
           </Link>
