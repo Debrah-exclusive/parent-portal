@@ -12,25 +12,25 @@ const Dashboard = () => {
   const children = [
     {
       id: 1,
-      name: "Emma Johnson",
-      age: 10,
+      name: "Ava Johnson",
+      age: 12,
       avatar: "/placeholder.svg",
-      currentModule: "Robot Programming Basics",
-      progress: 75,
-      sessionsCompleted: 8,
+      currentModule: "Exploration Bots",
+      progress: 85,
+      sessionsCompleted: 10,
       totalSessions: 12,
       lastSession: "2024-01-15",
       nextSession: "2024-01-22"
     },
     {
       id: 2,
-      name: "Alex Johnson",
-      age: 8,
+      name: "Leo Johnson",
+      age: 10,
       avatar: "/placeholder.svg",
-      currentModule: "AI & Machine Learning Intro",
-      progress: 45,
-      sessionsCompleted: 5,
-      totalSessions: 10,
+      currentModule: "Drone Programming",
+      progress: 65,
+      sessionsCompleted: 8,
+      totalSessions: 12,
       lastSession: "2024-01-14",
       nextSession: "2024-01-21"
     }
@@ -45,11 +45,10 @@ const Dashboard = () => {
             <img 
               src="/lovable-uploads/92374a6a-a81e-4843-b395-9c4d33ec6e24.png" 
               alt="xLabs" 
-              className="h-12 w-auto"
+              className="h-10 w-auto"
             />
           </Link>
           <div className="flex items-center space-x-4">
-            <span className="text-sm text-muted-foreground">Welcome, {parentName}</span>
             <Button variant="outline" size="sm">
               <LogOut className="w-4 h-4 mr-2" />
               Sign Out
@@ -63,8 +62,8 @@ const Dashboard = () => {
         <div className="space-y-8">
           {/* Welcome Section */}
           <div className="space-y-2 animate-fade-in">
-            <h1 className="text-3xl font-bold text-foreground">
-              Hi, {parentName.split(' ')[0]}! 👋
+            <h1 className="text-3xl font-sans font-medium text-foreground tracking-wide">
+              Hello, {parentName.split(' ')[1]} family 👋
             </h1>
             <p className="text-muted-foreground">
               Track your children's amazing progress in AI and robotics education.
@@ -114,55 +113,73 @@ const Dashboard = () => {
               {children.map((child, index) => (
                 <Card 
                   key={child.id} 
-                  className="hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1 cursor-pointer group animate-scale-in"
+                  className="hover:shadow-xl transition-all duration-500 hover:-translate-y-2 cursor-pointer group animate-scale-in rounded-3xl bg-gradient-to-br from-white via-gray-50 to-gray-100 border-0 shadow-lg overflow-hidden"
                   style={{ animationDelay: `${index * 0.1}s` }}
                 >
-                  <CardHeader>
+                  <CardHeader className="pb-4">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-3">
-                        <Avatar className="w-12 h-12">
-                          <AvatarImage src={child.avatar} alt={child.name} />
-                          <AvatarFallback className="bg-gradient-primary text-white">
-                            {child.name.split(' ').map(n => n[0]).join('')}
-                          </AvatarFallback>
-                        </Avatar>
+                      <div className="flex items-center space-x-4">
+                        <div className="relative">
+                          <Avatar className="w-16 h-16 ring-4 ring-white shadow-lg">
+                            <AvatarImage src={child.avatar} alt={child.name} className="object-cover" />
+                            <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white text-lg font-semibold">
+                              {child.name.split(' ').map(n => n[0]).join('')}
+                            </AvatarFallback>
+                          </Avatar>
+                          <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-3 border-white flex items-center justify-center">
+                            <div className="w-2 h-2 bg-white rounded-full"></div>
+                          </div>
+                        </div>
                         <div>
-                          <CardTitle className="text-lg">{child.name}</CardTitle>
-                          <CardDescription>Age {child.age}</CardDescription>
+                          <CardTitle className="text-xl font-bold text-gray-800">{child.name}</CardTitle>
+                          <CardDescription className="text-gray-600 font-medium">Age {child.age}</CardDescription>
                         </div>
                       </div>
-                      <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20">
+                      <Badge className="bg-gradient-to-r from-green-400 to-green-500 text-white border-0 px-3 py-1 rounded-full shadow-md">
                         Active
                       </Badge>
                     </div>
                   </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div>
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm font-medium text-foreground">Current Module</span>
-                        <span className="text-sm text-muted-foreground">{child.progress}%</span>
+                  <CardContent className="space-y-6 px-6 pb-6">
+                    <div className="bg-white/70 rounded-2xl p-4 backdrop-blur-sm">
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="text-sm font-semibold text-gray-700">Current Module</span>
+                        <span className="text-sm font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded-full">{child.progress}%</span>
                       </div>
-                      <p className="text-sm text-muted-foreground mb-2">{child.currentModule}</p>
-                      <Progress value={child.progress} className="h-2" />
+                      <p className="text-sm text-gray-600 mb-3 font-medium">{child.currentModule}</p>
+                      <div className="relative">
+                        <Progress value={child.progress} className="h-3 bg-gray-200 rounded-full overflow-hidden" />
+                        <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full transition-all duration-700" style={{width: `${child.progress}%`}}></div>
+                      </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4 text-sm">
-                      <div className="flex items-center space-x-2">
-                        <Video className="w-4 h-4 text-primary" />
-                        <span className="text-muted-foreground">
-                          {child.sessionsCompleted}/{child.totalSessions} sessions
-                        </span>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="bg-white/50 rounded-xl p-3 flex items-center space-x-2">
+                        <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-blue-500 rounded-full flex items-center justify-center">
+                          <Video className="w-4 h-4 text-white" />
+                        </div>
+                        <div>
+                          <p className="text-xs text-gray-500 font-medium">Sessions</p>
+                          <p className="text-sm font-bold text-gray-700">
+                            {child.sessionsCompleted}/{child.totalSessions}
+                          </p>
+                        </div>
                       </div>
-                      <div className="flex items-center space-x-2">
-                        <Calendar className="w-4 h-4 text-accent" />
-                        <span className="text-muted-foreground">
-                          Next: {new Date(child.nextSession).toLocaleDateString()}
-                        </span>
+                      <div className="bg-white/50 rounded-xl p-3 flex items-center space-x-2">
+                        <div className="w-8 h-8 bg-gradient-to-br from-purple-400 to-purple-500 rounded-full flex items-center justify-center">
+                          <Calendar className="w-4 h-4 text-white" />
+                        </div>
+                        <div>
+                          <p className="text-xs text-gray-500 font-medium">Next Session</p>
+                          <p className="text-xs font-bold text-gray-700">
+                            {new Date(child.nextSession).toLocaleDateString()}
+                          </p>
+                        </div>
                       </div>
                     </div>
 
                     <Link to={`/child/${child.id}`}>
-                      <Button className="w-full bg-gradient-primary hover:opacity-90 text-white shadow-card group-hover:shadow-glow transition-all">
+                      <Button className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 rounded-xl py-3 font-semibold group-hover:scale-105">
                         <User className="w-4 h-4 mr-2" />
                         View Learning Journey
                       </Button>
@@ -174,30 +191,39 @@ const Dashboard = () => {
           </div>
 
           {/* Quick Actions */}
-          <Card className="bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20">
-            <CardHeader>
+          <Card className="bg-gradient-to-r from-primary/10 to-accent/10 backdrop-blur-md border border-white/60 shadow-lg rounded-3xl overflow-hidden relative">
+            <div className="absolute inset-0 bg-white/20 backdrop-filter backdrop-blur-lg"></div>
+            <CardHeader className="relative z-10">
               <CardTitle className="flex items-center space-x-2">
-                <Star className="w-5 h-5 text-accent" />
+                <div className="w-8 h-8 bg-gradient-to-br from-accent to-primary rounded-full flex items-center justify-center shadow-inner">
+                  <Star className="w-5 h-5 text-white" />
+                </div>
                 <span>Quick Actions</span>
               </CardTitle>
               <CardDescription>
                 Stay engaged with your children's learning experience
               </CardDescription>
             </CardHeader>
-            <CardContent>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button variant="outline" className="flex-1">
-                  <Calendar className="w-4 h-4 mr-2" />
-                  Schedule Parent Meeting
-                </Button>
-                <Button variant="outline" className="flex-1">
-                  <Video className="w-4 h-4 mr-2" />
-                  Watch Recent Videos
-                </Button>
-                <Button variant="outline" className="flex-1">
-                  <Star className="w-4 h-4 mr-2" />
-                  View Achievements
-                </Button>
+            <CardContent className="relative z-10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <Link to="/schedule-meeting" className="w-full">
+                  <Button variant="outline" className="w-full h-12 text-sm font-medium bg-white/30 backdrop-blur-sm border-white/40 hover:bg-white/50 hover:border-white/60 transition-all duration-200 rounded-xl shadow-sm hover:shadow-md text-foreground hover:text-foreground">
+                    <Calendar className="w-4 h-4 mr-2 text-primary" />
+                    Schedule Parent Meeting
+                  </Button>
+                </Link>
+                <Link to="/videos" className="w-full">
+                  <Button variant="outline" className="w-full h-12 text-sm font-medium bg-white/30 backdrop-blur-sm border-white/40 hover:bg-white/50 hover:border-white/60 transition-all duration-200 rounded-xl shadow-sm hover:shadow-md text-foreground hover:text-foreground">
+                    <Video className="w-4 h-4 mr-2 text-accent" />
+                    Watch Recent Videos
+                  </Button>
+                </Link>
+                <Link to="/achievements" className="w-full sm:col-span-2 lg:col-span-1">
+                  <Button variant="outline" className="w-full h-12 text-sm font-medium bg-white/30 backdrop-blur-sm border-white/40 hover:bg-white/50 hover:border-white/60 transition-all duration-200 rounded-xl shadow-sm hover:shadow-md text-foreground hover:text-foreground">
+                    <Star className="w-4 h-4 mr-2 text-amber-500" />
+                    View Achievements
+                  </Button>
+                </Link>
               </div>
             </CardContent>
           </Card>

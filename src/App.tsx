@@ -8,6 +8,9 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import ChildProfile from "./pages/ChildProfile";
 import Admin from "./pages/Admin";
+import Videos from "./pages/Videos";
+import Achievements from "./pages/Achievements";
+import ScheduleMeeting from "./pages/ScheduleMeeting";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,6 +27,9 @@ const App = () => (
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/child/:id" element={<ChildProfile />} />
           <Route path="/admin" element={<Admin />} />
+          <Route path="/videos" element={<Videos />} />
+          <Route path="/achievements" element={<Achievements />} />
+          <Route path="/schedule-meeting" element={<ScheduleMeeting />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
