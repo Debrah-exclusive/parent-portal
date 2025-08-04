@@ -6,7 +6,6 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
-import ParentDashboard from "./pages/ParentDashboard";
 import ChildProfile from "./pages/ChildProfile";
 import Admin from "./pages/Admin";
 import Videos from "./pages/Videos";
@@ -26,7 +25,6 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/login" element={<Login />} />
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/parent-dashboard" element={<ParentDashboard />} />
           <Route path="/child/:id" element={<ChildProfile />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/videos" element={<Videos />} />
