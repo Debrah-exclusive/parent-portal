@@ -17,6 +17,9 @@ All colors MUST be HSL.
 
     --popover: 0 0% 100%;
     --popover-foreground: 235 15% 15%;
+    
+    /* Mint green for active sidebar items */
+    --mint-green: 160 50% 95%;
 
     /* Primary: Deep tech blue for innovation */
     --primary: 220 70% 45%;
